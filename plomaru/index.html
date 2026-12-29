@@ -25,14 +25,20 @@ header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600
 <div class="card stats"><div class="row"><h2 class="grow">Summary statistics</h2><button id="csv">↓ CSV</button></div><table id="summary"></table></div>
 </article>
 <section><div class="row"><h2 class="grow">Graph settings</h2><button id="reset">Reset</button></div>
+<details open><summary>Layout & statistics</summary>
+<label>Orientation<select id="orientation"><option value="v">Vertical</option><option value="h">Horizontal</option></select></label>
+<label>Beeswarm center<select id="center"><option value="none">None</option><option value="mean">Mean</option><option value="median">Median</option></select></label>
+<label>Interval<select id="spread"><option value="se">± SE</option><option value="sd">± SD</option><option value="ci">95% CI</option><option value="none">None</option></select></label>
+<label>Boxplot mean ◆<input type="checkbox" id="boxmean"></label>
+<div id="statkey" class="muted" style="margin-top:10px"></div></details>
 <details open><summary>Titles & axes</summary>
-<label>Title<input id="title" placeholder="Optional"></label><label>Y axis<input id="ylabel" placeholder="Measure and units"></label><label>X axis<input id="xlabel" placeholder="Optional"></label>
+<label>Title<input id="title" placeholder="Optional"></label><label>Value axis<input id="ylabel" placeholder="Measure and units"></label><label>Group axis<input id="xlabel" placeholder="Optional"></label>
 <div class="row"><label>Min<input type=number id="min" placeholder="Auto"></label><label>Max<input type=number id="max" placeholder="Auto"></label></div>
 <label>Tick interval<input id="step" type=number placeholder="Auto"></label><label>Gridlines<input id="grid" type=checkbox></label><label>Show n<input id="ns" type=checkbox></label></details>
 <details open><summary>Groups</summary><div id="groups"></div><label>Palette<select id="palette"><option>Default</option><option>Gray</option><option>Teal</option><option>Monochrome</option><option disabled>Custom</option></select></label></details>
 <details open><summary>Plot style</summary>
 <label>Whiskers<select id="whisk"><option>1.5 × IQR</option><option>Min to max</option></select></label>
-<label>Error bars<select id="err"><option>SD</option><option>SEM</option><option>None</option></select></label>
+<label>Bar error bars<select id="err"><option>SD</option><option>SEM</option><option>None</option></select></label>
 <label>Smoothing<input type=range min="25" max="250" value="100" id="bw"></label>
 <label>Point size<input type=range min="1" max="9" value="4" step=".5" id="radius"></label><label>Point opacity<input type=range min="10" max="100" value="85" id="alpha"></label>
 <label>Fill opacity<input type=range min="0" max="100" value="28" id="fill"></label>
@@ -40,7 +46,7 @@ header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600
 </details>
 <details open><summary>Format & export</summary><label>Font<input id=family value="Arial" list=fonts></label><datalist id=fonts><option>Arial</option><option>Helvetica</option><option>Times New Roman</option><option>Georgia</option><option>Hiragino Sans</option><option>Yu Gothic</option><option>Courier New</option></datalist><label>Bold<input type=checkbox id=bold></label><label>Axes, boxes & text<input type=color id=ink value="#202a34"></label><label>Font size<input type=range min="10" max="26" value="16" id="font"></label><label>Line width<input type=range min=".5" max="4" step=".25" value="1.5" id="stroke"></label><label>Label angle<select id="angle"><option>Auto</option><option>0</option><option>45</option><option>90</option></select></label>
 <label>Transparent background<input id="transparent" type=checkbox></label><label>PNG / PDF scale<select id="scale"><option>2</option><option selected>4</option><option>6</option></select></label></details>
-<details><summary>Methods & export</summary><p>Boxes span the first to third quartiles. The line marks the median. Quantiles use linear interpolation at index (n−1)p. Whiskers reach the outermost observations within the selected limits.</p><p>Bars show means. SD is the sample standard deviation. SEM = SD / √n. Error bars are omitted when n = 1.</p><p>Violins use Gaussian kernel density estimates over each group’s observed range, scaled to equal maximum widths. A horizontal line represents identical values. Stars indicate p &lt; 0.05 (*), 0.01 (**), 0.001 (***) or 0.0001 (****). Crowded points shrink automatically.</p><p>PDF embeds a raster image. Choose SVG for editing. Data stays in your browser. Save project exports the table and graph settings as JSON, excluding test selections. Use Open file to resume.</p></details>
+<details><summary>Methods & export</summary><p>Mean CI uses Student’s t. Median SE and percentile CI use 10,000 seeded bootstrap samples. SD shows sample dispersion around the selected center. Intervals require at least two observations.</p><p>Boxes span the first to third quartiles. The line marks the median. Quantiles use linear interpolation at index (n−1)p. Whiskers reach the outermost observations within the selected limits.</p><p>Bars show means. SD is the sample standard deviation. SEM = SD / √n. Error bars are omitted when n = 1.</p><p>Violins use Gaussian kernel density estimates over each group’s observed range, scaled to equal maximum widths. A horizontal line represents identical values. Stars indicate p &lt; 0.05 (*), 0.01 (**), 0.001 (***) or 0.0001 (****). Crowded points shrink automatically.</p><p>PDF embeds a raster image. Choose SVG for editing. Data stays in your browser. Save project exports the table and graph settings as JSON, excluding test selections. Use Open file to resume.</p></details>
 </section></main>
 <dialog id="dlg"><h2>Import data</h2><p>Paste Excel cells, CSV or TSV data. Importing replaces the entire table.</p><textarea id="raw" placeholder="A&#9;B&#9;C&#10;12&#9;19&#9;16&#10;15&#9;17&#9;14"></textarea><div class="row"><select id="head"><option>Detect headers</option><option>First row contains headers</option><option>No headers</option></select><span class="grow"></span><button id="cancel">Cancel</button><button class="primary" id="apply">Import</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js" integrity="sha384-7uGOMhLhjroTamet5l69PR8EGxKUyWZlZOFFDRymtVqIfsh4Hj7uZRctW67ZCdkD" crossorigin="anonymous"></script><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/jspdf.umd.min.js" integrity="sha384-5D+9rOA7QhIVVlbglgjfeZ3vcuDz3a+TTrJbV3qiZqHpkTOTowdlTqQXF8E8pw/j" crossorigin="anonymous"></script><script>
@@ -48,6 +54,7 @@ header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600
 'use strict';
 const messages=[["Analyze","統計解析"],["Save project","作業を保存"],["↓ Data CSV","↓ 入力 CSV"],["Data","データ"],["Example","サンプル"],["Undo","元に戻す"],["Redo","やり直す"],["Paste","貼り付け"],["Open file","ファイルを開く"],["Clear","クリア"],["+ Column","＋ 列"],["+ 20 rows","＋ 20 行"],["Import the first Excel sheet, a CSV or a TSV file. Use one column per group. Clear the example before entering data. You can also paste directly into cells. Blanks and NA are excluded.","Excel（先頭シート）・CSV・TSV 対応。1 列が 1 グループです。直接入力する前に「クリア」でサンプルを消してください。セルに直接貼り付けることもできます。空欄と NA は除外します。"],["Select multiple plots to overlay them","複数選択で重ね合わせ"],["Width ","幅 "],[" × Height "," × 高さ "],["Fit to width","幅を合わせる"],[" Drag the lower-right corner"," 右下をドラッグ"],["Resize plot","サイズ変更"],["Select a test","検定を選択"],["One-way ANOVA + Tukey–Kramer","一元配置 ANOVA + Tukey–Kramer"],["One-way ANOVA","一元配置 ANOVA"],["Welch’s t-test","Welch の t 検定"],["Student’s t-test (equal variances)","Student の t 検定（等分散）"],["Paired t-test","対応のある t 検定"],["Show on plot ","図に表示　"],["None","なし"],["p-value","p 値"],["Significance stars","有意差記号"],["Summary statistics","基本統計量"],["Graph settings","グラフの設定"],["Reset","初期設定"],["Titles & axes","タイトル・軸"],["Title","タイトル"],["Optional","未設定"],["Y axis","Y 軸"],["Measure and units","単位・測定項目"],["X axis","X 軸"],["Min","最小"],["Auto","自動"],["Max","最大"],["Tick interval","目盛間隔"],["Gridlines","補助線"],["Show n","サンプル数 n"],["Groups","グループ"],["Palette","配色"],["Default","標準"],["Gray","グレー"],["Teal","青緑"],["Monochrome","モノクロ"],["Custom","カスタム"],["Plot style","プロット"],["Whiskers","ひげ"],["Min to max","最小〜最大"],["Error bars","平均の誤差"],["Smoothing","密度の平滑化"],["Point size","点のサイズ"],["Point opacity","点の不透明度"],["Fill opacity","塗りの濃さ"],["Plot width","幅"],["Format & export","書式・出力"],["Font","フォント"],["Bold","太字"],["Axes, boxes & text","軸・箱の線・文字"],["Font size","文字サイズ"],["Line width","線の太さ"],["Label angle","ラベル角度"],["Transparent background","背景を透明に"],["PNG / PDF scale","PNG / PDF 倍率"],["Methods & export","計算方法"],["Boxes span the first to third quartiles. The line marks the median. Quantiles use linear interpolation at index (n−1)p. Whiskers reach the outermost observations within the selected limits.","箱は第1〜第3四分位、中央線は中央値。分位点は (n−1)p の位置で線形補間。ひげは指定範囲内の端の観測値まで描きます。"],["Bars show means. SD is the sample standard deviation. SEM = SD / √n. Error bars are omitted when n = 1.","棒は平均値。SD は標本標準偏差、SEM は SD / √n。n = 1 の場合は誤差を表示しません。"],["Violins use Gaussian kernel density estimates over each group’s observed range, scaled to equal maximum widths. A horizontal line represents identical values. Stars indicate p < 0.05 (*), 0.01 (**), 0.001 (***) or 0.0001 (****). Crowded points shrink automatically.","Violin はガウス核密度推定。群ごとに最大幅を揃え、観測範囲内に描画します。全値が同じ場合は横線で示します。有意差記号は p < 0.05、0.01、0.001、0.0001 の順に *、**、***、****。点が密集するとサイズを自動縮小します。"],["PDF embeds a raster image. Choose SVG for editing. Data stays in your browser. Save project exports the table and graph settings as JSON, excluding test selections. Use Open file to resume.","PDF は画像を埋め込みます。編集用には SVG を選択してください。データはブラウザ内で処理します。終了前に「作業を保存」で表とグラフ書式（検定の選択を除く）を JSON を保存し、「ファイルを開く」で再編集できます。"],["Import data","表データを読み込む"],["Paste Excel cells, CSV or TSV data. Importing replaces the entire table.","Excel の表、または CSV・TSV を貼り付けてください。現在の表全体を置き換えます。"],["Detect headers","列名を自動判定"],["First row contains headers","先頭行は列名"],["No headers","すべて数値"],["Cancel","戻る"],["Import","読み込む"],["Color","色"],["Move left","左へ移動"],["Delete column","列を削除"],["Edited example","サンプル編集中"],["A quoted field is missing its closing quote.","引用符が閉じていません"],["Paste data to continue.","データを貼り付けてください"],["Use up to 200 columns and 300,000 cells.","200 列、30 万セル以内にしてください"],["Check the sample sizes and variances.","分散またはデータ数を確認してください。"],["At least two groups are required.","2 群以上のデータが必要です。"],["All groups","全群"],["Each group needs at least two values.","各群に 2 点以上必要です。"],["Tukey comparisons support up to 30 groups.","Tukey は 30 群以下で実行してください。"],["Select two different groups.","異なる 2 群を選んでください。"],["U (approx.)","U (近似)"],["At least two complete pairs are required.","有効なペアが 2 組以上必要です。"],[" groups / "," グループ　/　"],[" observations"," 点"],[" nonnumeric cells excluded (marked in red)."," 個の非数値セル（赤色）を除外しました。"],["Enter values in the data table.","左の表にデータを入力してください"],["Select a plot type.","表示するプロットを選択してください"],["Check the axis limits and tick interval.","軸の範囲と目盛間隔を確認してください"],["Check the axis limits and tick interval (150 ticks maximum).","軸の範囲と目盛間隔を確認してください（最大150目盛）"],["Values outside the axis limits are clipped.","軸範囲外の描画を省略しています。"],["Increase the width or height, or reduce the font size.","幅・高さを増やすか文字サイズを下げてください。"],["Point size reduced in crowded groups.","密集した群の点を縮小しました。"],["The table is too large.","表が大きすぎます"],["Could not read Excel file. ","Excel 読み込みエラー "],["Could not open the project file.","作業ファイルを読み込めませんでした"],["Reduce the export resolution.","解像度を下げてください"],["Two-sided. U is reported for the first group. The exact test is used without ties when n₁ × n₂ ≤ 400. Otherwise, the normal approximation includes tie and continuity corrections.","両側。第1群の U。同順位なしで n₁ × n₂ ≤ 400 は正確法、それ以外は同順位と連続性を補正した正規近似。"],["Independent groups. Chi-square approximation with tie correction.","独立群。同順位補正、χ² 近似。"],["Two-sided. Only rows with values in both groups are paired.","両側。同じ行に両方の値があるペアのみを使用。"],["Assumes independent groups and equal variances.","独立群、等分散を仮定。"],["Assumes independent groups and equal variances. Rows marked q report p-values adjusted for all pairwise comparisons.","独立群、等分散を仮定。q の行は全ペアの多重比較調整済み p 値。"],["Two-sided test for two independent groups. Equal variances are not required.","独立 2 群、両側。等分散を仮定しません。"],["Two-sided test for two independent groups with equal variances.","独立 2 群、両側。等分散を仮定。"],["Correct the cells marked in red.","赤いセルを修正してください。"],["Comparison","比較"],["Statistic","統計量"],["df","自由度"]];
 let japanese=new URLSearchParams(location.search).get('lang')==='ja';
+messages.push(['Orientation','グラフの向き'],['Vertical','縦向き'],['Horizontal','横向き'],['Layout & statistics','配置・統計表示'],['Beeswarm center','点群の代表値'],['Mean','平均値'],['Median','中央値'],['Interval','区間'],['Boxplot mean ◆','箱ひげ図に平均値 ◆'],['95% CI','95% 信頼区間'],['Bar error bars','棒の誤差'],['Value axis','数値軸'],['Group axis','群の軸'],['Mean CI uses Student’s t. Median SE and percentile CI use 10,000 seeded bootstrap samples. SD shows sample dispersion around the selected center. Intervals require at least two observations.','平均の信頼区間は t 分布、中央値の SE と信頼区間は固定シードで1万回のブートストラップ（信頼区間はパーセンタイル法）を使用します。SD は標本標準偏差です。区間は各群2点以上で表示します。'])
 messages.push(['Letters (a, b, c)','文字表示（a, b, c）'])
 const tr=i=>messages[i][Number(japanese)];
 const bindings=[];
@@ -108,7 +115,11 @@ function openPaste(t=''){$('raw').value=t;$('head').selectedIndex=0;$('dlg').sho
 $('paste').onclick=()=>openPaste();$('cancel').onclick=()=>$('dlg').close();$('apply').onclick=()=>insert(val('raw'));
 $('clear').onclick=()=>{cols=[0,1,2].map(i=>col(i));sample=false;rows=30;refresh()};$('demo').onclick=()=>{example();refresh()};$('more').onclick=()=>{rows+=20;table()};$('add').onclick=()=>{cols.push(col(cols.length));refresh();$('sheet').querySelector('th:last-child input').focus()};
 [...$('layers').children].forEach((b,i)=>b.onclick=()=>{layers[i]=!layers[i];draw();record()});
-opts.forEach(e=>{e.oninput=()=>{if(e.id==='palette'){cols.forEach((c,i)=>c.c=color(i));table();groups()}draw()};e.onchange=record});
+opts.forEach(e=>{e.oninput=()=>{
+if(e.id==='center'&&val('center')!=='none')layers[3]=true
+if(e.id==='spread'){layers[3]=true;if(val('center')==='none')$('center').value='mean'}
+if(e.id==='boxmean'&&on('boxmean'))layers[0]=true
+if(e.id==='palette'){cols.forEach((c,i)=>c.c=color(i));table();groups()}draw()};e.onchange=record});
 $('reset').onclick=()=>{setOpts(defaults);cols.forEach((c,i)=>c.c=color(i));layers=[true,true,false,true];refresh()};
 const fmt=x=>x==null?'—':String(+x.toPrecision(6)),headers=['Group','n','Mean','SD','SEM','Median','Q1','Q3','Min','Max'];
 function stat(c,i){let a=c.a.filter(x=>!missing(x)&&!bad(x)).map(number).sort((a,b)=>a-b),n=a.length;if(!n)return null;
@@ -247,8 +258,52 @@ function test(g,mode,i=0,j=1){
  add(label,'t',t,d,logBetaCDF(d/(d+t*t),d/2,.5),[i,j]);return out
 }
 
+// Bootstrap the median using only the central order statistic(s) of n
+// independent uniform indices. The adjacent spacings have a Dirichlet law.
+const medianCache=new Map(),tCache=new Map()
+function medianBootstrap(a){
+ const key=JSON.stringify(a)
+ if(medianCache.has(key))return medianCache.get(key)
+ const n=a.length,k=Math.ceil(n/2),d=k-1/3,c=1/Math.sqrt(9*d)
+ let seed=352719
+ function u(){seed=seed*16807%2147483647;return seed/2147483647}
+ function gamma(){
+  for(;;){
+   const x=Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u()),v=(1+c*x)**3
+   if(v>0&&Math.log(u())<.5*x*x+d*(1-v+Math.log(v)))return d*v
+  }
+ }
+ const values=Array.from({length:10000},()=>{
+  const l=gamma(),r=gamma(),gap=n%2?0:-Math.log(u()),s=l+gap+r
+  const x=a[Math.min(n-1,Math.floor(n*(l/s)))],y=a[Math.min(n-1,Math.floor(n*((l+gap)/s)))]
+  return (x+y)/2
+ }).sort(asc)
+ const z={se:Math.sqrt(ss(values)/(values.length-1)),lo:values[249],hi:values[9749]}
+ if(medianCache.size>=32)medianCache.delete(medianCache.keys().next().value)
+ medianCache.set(key,z);return z
+}
+function intervalFor(g){
+ const median=val('center')==='median',mode=val('spread'),center=median?g.m:g.avg
+ let lo=center,hi=center,margin=0
+ if(g.n>1&&mode!=='none'){
+  if(mode==='sd')margin=g.sd
+  else if(median){
+   const b=medianBootstrap(g.a)
+   if(mode==='ci')return {center,lo:b.lo,hi:b.hi}
+   margin=b.se
+  }else{
+   if(mode==='ci'&&!tCache.has(g.n))tCache.set(g.n,jStat.studentt.inv(.975,g.n-1))
+   margin=g.se*(mode==='ci'?tCache.get(g.n):1)
+  }
+ }
+ return {center,lo:center-margin,hi:center+margin}
+}
+
 function draw(){
 let [box,violin,bar,bee]=layers;
+const hor=val('orientation')==='h',showCI=bee&&val('center')!=='none',showMean=box&&on('boxmean')
+$('angle').disabled=hor
+$('statkey').textContent=[showCI?$('center').selectedOptions[0].textContent+' '+(val('spread')==='none'?'':$('spread').selectedOptions[0].textContent):'',showMean?(japanese?'◆ 平均値':'◆ Mean'):''].filter(Boolean).join('  ·  ');
 [...$('layers').children].forEach((b,i)=>b.setAttribute('aria-pressed',layers[i]));
 $('sample').hidden=!sample;
 stats=cols.map(stat).filter(Boolean);let N=stats.length,total=stats.reduce((s,g)=>s+g.n,0),invalid=cols.reduce((s,c)=>s+c.a.filter(bad).length,0);
@@ -256,22 +311,35 @@ analyze(invalid);$('frame').classList.toggle('alpha',on('transparent'));$('info'
 $('summary').innerHTML='<thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+stats.map(g=>'<tr>'+g.row.map((x,i)=>'<td>'+(i?fmt(x):'<span class="dot" style="background:'+g.c+'"></span>'+esc(x))+'</td>').join('')+'</tr>').join('')+'</tbody>';
 let warn=invalid?[invalid+tr(98)]:[],msg=x=>$('notice').textContent=[...warn,x].join(' '),stop=x=>{$('graph').textContent=x;msg('');$('pdf').disabled=$('svg').disabled=$('png').disabled=true};
 if(!N)return stop(tr(99));if(!layers.some(Boolean))return stop(tr(100));
-let low=Math.min(...stats.map(g=>bar?Math.min(g.min,0,g.avg-g.err):g.min)),high=Math.max(...stats.map(g=>bar?Math.max(g.max,0,g.avg+g.err):g.max)),span=high-low||Math.abs(high)*.2||1;
+if(showCI){
+ for(const g of stats)g.interval=intervalFor(g)
+ if(val('spread')!=='none'&&stats.some(g=>g.n<2))warn.push(japanese?'n = 1 の群は代表値のみを表示します。':'Only the center is shown for groups with n = 1.')
+}
+let low=Math.min(...stats.map(g=>Math.min(g.interval?.lo??g.min,bar?Math.min(g.min,0,g.avg-g.err):g.min))),high=Math.max(...stats.map(g=>Math.max(g.interval?.hi??g.max,bar?Math.max(g.max,0,g.avg+g.err):g.max))),span=high-low||Math.abs(high)*.2||1;
 function nice(x){let p=10**Math.floor(Math.log10(x));return [1,2,2.5,5,10].find(v=>v*p>=x)*p}
 let step=+val('step')||nice(((val('max')?+val('max'):high)-(val('min')?+val('min'):low)||span)/6);
 if(!(step>0&&isFinite(step)))return stop(tr(101));
 let L=val('min')?+val('min'):low===0&&high>0?0:Math.floor((low-span*.055)/step)*step,H=val('max')?+val('max'):high===0&&low<0?0:Math.ceil((high+span*.055)/step)*step;
 if(!(H>L)||!isFinite(H-L)||(H-L)/step>150)return stop(tr(102));
 if(L>low||H<high)warn.push(tr(103));
-let f=+val('font'),sw=+val('stroke'),W=dim('W',260,4000),T=val('title')?Math.max(55,f*2.6):26,ht=dim('H',200,4000),ink=val('ink'),family=val('family').replace(/[^a-zA-Z0-9一-龯ぁ-ヿ ,.ー_-]/g,'')||'Arial',ctx=document.createElement('canvas').getContext('2d');ctx.font=f+'px '+family;$('frame').style.width=W*zoom+'px';
+let f=+val('font'),sw=+val('stroke'),W=dim('W',260,4000),T=val('title')?Math.max(55,f*2.6):26,ht=dim('H',200,4000),ink=val('ink'),family=val('family').replace(/[^a-zA-Z0-9一-龯ぁ-ヿ ,.ー_-]/g,'')||'Arial',ctx=document.createElement('canvas').getContext('2d');ctx.font=f+'px '+family;
+if(hor){[W,ht]=[ht,W];T=32}
+$('frame').style.width=(hor?ht:W)*zoom+'px';
 let len=x=>ctx.measureText(x).width,mx=Math.max(...stats.map(g=>len(g.name))),ticks=Array.from({length:Math.floor((H-L)/step+1e-8)+1},(_,i)=>{let z=L+i*step;return Math.abs(z)<step*1e-9?0:+z.toPrecision(13)}),left=Math.max(...ticks.map(x=>len(String(x))))+34+(val('ylabel')?f*1.7:0),right=W-30,dx=(right-left)/N,angle=$('angle').selectedIndex?+val('angle'):mx>dx-10?(mx>dx*1.35?90:45):0,B=ht-24-f-(on('ns')?f*1.5:0)-(val('xlabel')?f*2:0)-(angle?Math.sin(angle*Math.PI/180)*mx:0);
+if(hor){
+ left=val('title')?Math.max(56,f*2.6):18
+ right=W-23-f-(val('ylabel')?f*2:0);dx=(right-left)/N
+ B=ht-18-mx-(val('xlabel')?f*2:0)-(on('ns')?Math.max(...stats.map(g=>len('  (n = '+g.n+')'))):0)
+ T=Math.max(T,len(String(ticks.at(-1)))/2+10)
+ angle=0
+}
 if(B<T+55||dx<8)return stop(tr(104))
 const marks=[],lanes=[]
 if(letters){
  const maxLen=Math.max(...letters.map(v=>len(v)),1)
- let size=Math.min(f*1.1,(dx-6)*f/maxLen*.86)
+ let size=hor?Math.min(f*1.1,dx*.72):Math.min(f*1.1,(dx-6)*f/maxLen*.86)
  if(size<9)return stop(japanese?'文字表示のためにグラフの幅を広げてください。':'Increase the graph width to fit the letters.')
- T+=size+12
+ T+=hor?maxLen*size/f+16:size+12
  if(B<T+55){let extra=Math.ceil(T+55-B);ht+=extra;B+=extra}
  letters.forEach((txt,i)=>{if(txt)marks.push({mid:left+(i+.5)*dx,txt,overall:true,fs:size,offset:12})})
 }else if(val('mark')&&results.length){
@@ -287,7 +355,7 @@ if(letters){
   const x=left+(i+.5)*dx,z=left+(j+.5)*dx
   const prefix=overall?(r.stat==='F'?'ANOVA  ':'Kruskal–Wallis  '):''
   let txt=prefix+(val('mark')==='star'?significance(r):(r.stat==='q'?'adj. p = ':'p = ')+probText(r,+val('digits')))
-  const half=Math.min(W/2-8,len(txt)/2+5),mid=Math.max(half+6,Math.min(W-half-6,(x+z)/2))
+  const half=Math.min(W/2-8,len(txt)/2+10),mid=Math.max(half+6,Math.min(W-half-6,(x+z)/2))
   const a=Math.min(mid-half,x-5),b=Math.max(mid+half,z+5)
   let lane=lanes.findIndex(l=>l.every(([lo,hi])=>a>hi||b<lo))
   if(lane<0)lane=lanes.push([])-1
@@ -295,26 +363,37 @@ if(letters){
  }
  T+=lanes.length*pitch
  const extra=Math.max(0,T+Math.min(160,ht*.42)-B)
- if(extra&&marks.length){ht+=Math.ceil(extra);B+=Math.ceil(extra);warn.push((japanese?'注釈に合わせて高さを拡張しました。':'Height expanded for annotations. ')+ht+' px')}
+ if(extra&&marks.length){ht+=Math.ceil(extra);B+=Math.ceil(extra);warn.push((hor?(japanese?'注釈に合わせて幅を拡張しました。':'Width expanded for annotations. '):(japanese?'注釈に合わせて高さを拡張しました。':'Height expanded for annotations. '))+ht+' px')}
  if(ht>12000)return stop(japanese?'比較数を減らしてください。':'Select fewer comparisons.')
 }
 let Y=z=>B-(z-L)/(H-L)*(B-T),s='',line=(x,y,X,V,c=ink,t=sw)=>s+='<path d="M'+x+' '+y+'L'+X+' '+V+'" stroke="'+c+'" stroke-width="'+t+'"/>',label=(x,y,z,a='middle',rot=0,size=f,bold=on('bold')?700:400)=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="'+size+'" font-weight="'+bold+'" text-anchor="'+a+'">'+esc(z)+'</text>',rect=(x,y,w,h,c,opacity,stroke)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',point=(x,y,r,c,z,n)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" fill-opacity="'+val('alpha')/100+'" stroke="white" stroke-width="'+r*.16+'"><title>'+esc(n)+' · '+z+'</title></circle>';
+if(hor){$('frame').style.width=ht*zoom+'px';s+='<g transform="translate('+ht+' 0) rotate(90)">'}
 if(!on('transparent'))rect(0,0,W,ht,'white',1,'none');
-if(val('title'))label((left+right)/2,35,val('title'),'middle',0,f*1.35,600);
+if(val('title'))label(hor?35:(left+right)/2,hor?ht/2:35,val('title'),'middle',hor?-90:0,f*1.35,600);
 for(let {x,z,mid,txt,overall,fs,offset} of marks){
  let y=T-offset
  if(!overall){line(x,y,z,y);line(x,y,x,y+6);line(z,y,z,y+6)}
- label(mid,y-5,txt,'middle',0,fs,letters?600:on('bold')?700:400)
+ if(hor&&letters)label(mid+fs*.33,y,txt,'start',-90,fs,600)
+ else label(mid,y-5,txt,'middle',0,fs,letters?600:on('bold')?700:400)
 }
+if(hor){
+ if(val('ylabel'))label(W-9,(T+B)/2,val('ylabel'),'middle',-90,f*1.1)
+ if(val('xlabel'))label((left+right)/2,ht-f*1.4,val('xlabel'),'middle',-180,f*1.1)
+ for(let z of ticks){let y=Y(z);if(on('grid'))line(left,y,right,y,'#e2e6ea',1);line(right,y,right+6,y);label(right+10+f,y,z,'middle',-90)}
+}else{
 if(val('ylabel'))label(f*1.45,(T+B)/2,val('ylabel'),'middle',-90,f*1.1);
 if(val('xlabel'))label((left+right)/2,ht-9,val('xlabel'),'middle',0,f*1.1);
 for(let z of ticks){let y=Y(z);if(on('grid'))line(left,y,right,y,'#e2e6ea',1);line(left-6,y,left,y);label(left-12,y+f*.34,z,'end')}
+}
 if(bar&&L<0&&H>0)line(left,Y(0),right,Y(0),'#80909e',1);
 let reduced=false;
 stats.forEach(({a,n,u,v,m,avg,sd,err,min,max,lo,hi,name,c},i)=>{
 let x=left+(i+.5)*dx,w=Math.min(dx,230)*val('width')/200,opacity=val('fill')/100,bw=w*(violin?.34:bar?.55:.86);
+if(hor)label(x+f*.34,B+11,name+(on('ns')?'  (n = '+n+')':''),'end',-90)
+else{
 label(x+(angle?f*.25:0),B+f+12,name,angle?'end':'middle',-angle);
 if(on('ns'))label(x,ht-12-(val('xlabel')?f*2:0),'n = '+n,'middle',0,f*.85);
+}
 s+='<g clip-path="url(#area)">';
 if(bar)rect(x-w,Math.min(Y(0),Y(avg)),2*w,Math.abs(Y(0)-Y(avg)),c,opacity,c);
 if(violin){if(min===max)line(x-w,Y(min),x+w,Y(min),c);else{
@@ -324,14 +403,45 @@ if(box){line(x,Y(lo),x,Y(hi));for(let z of [lo,hi])line(x-bw*.52,Y(z),x+bw*.52,Y
 if(bee){let [pts,r]=swarm(a,Y,w*.93,+val('radius'));if(r<+val('radius'))reduced=true;for(let [xx,y,z] of pts)point(x+xx,y,r,c,z,name)}
 if(box)line(x-bw,Y(m),x+bw,Y(m),ink,sw*1.7);
 if(bar){let xx=x+(box?w*.68:0);line(x-w,Y(avg),x+w,Y(avg),c,sw*1.5);if(err){line(xx,Y(avg-err),xx,Y(avg+err));for(let z of [avg-err,avg+err])line(xx-w*.19,Y(z),xx+w*.19,Y(z))}}
+if(showCI){
+ const {center,lo:l,hi:h}=stats[i].interval
+ const half=Math.min(w*.55,21),cap=half*.55,xx=x+(box||bar?w*.51:0)
+ s+='<g class="swarm-interval"><title>'+esc($('center').selectedOptions[0].textContent+' '+fmt(center)+(n>1&&val('spread')!=='none'?' · '+$('spread').selectedOptions[0].textContent+' ['+fmt(l)+', '+fmt(h)+']':''))+'</title>'
+ for(const [color,extra] of [['white',2.3],[ink,0]]){
+  if(n>1&&val('spread')!=='none'){
+   line(xx,Y(l),xx,Y(h),color,sw+extra)
+   for(const z of [l,h])line(xx-cap,Y(z),xx+cap,Y(z),color,sw+extra)
+  }
+  line(xx-half,Y(center),xx+half,Y(center),color,sw*1.8+extra)
+ }
+ s+='</g>'
+}
+if(showMean){
+ const r=Math.min(dx*.24,Math.max(4,f*.35)),y=Y(avg)
+ s+='<path class="box-mean" d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z" fill="'+ink+'" stroke="white" stroke-width="1.2"><title>'+esc((japanese?'平均値 ':'Mean ')+fmt(avg))+'</title></path>'
+}
 s+='</g>'});
-line(left,T,left,B);line(left,B,right,B);$('graph').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+ht+'" viewBox="0 0 '+W+' '+ht+'" font-family="'+family+', sans-serif"  fill="'+ink+'"><defs><clipPath id="area"><rect x="'+left+'" y="'+(T-1)+'" width="'+(right-left)+'" height="'+(B-T+2)+'"/></clipPath></defs>'+s+'</svg>';
+line(hor?right:left,T,hor?right:left,B);line(left,B,right,B);
+if(hor){s+='</g>';[W,ht]=[ht,W]}
+$('graph').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+ht+'" viewBox="0 0 '+W+' '+ht+'" font-family="'+family+', sans-serif"  fill="'+ink+'"><defs><clipPath id="area"><rect x="'+left+'" y="'+(T-1)+'" width="'+(right-left)+'" height="'+(B-T+2)+'"/></clipPath></defs>'+s+'</svg>';
 $('pdf').disabled=$('svg').disabled=$('png').disabled=false;msg(reduced?tr(105):'')}
 function save(data,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('save').onclick=()=>save(state(),'plomaru.json','application/json');
 $('read').onclick=()=>$('file').click();
 $('file').onchange=async e=>{let file=e.target.files[0];if(!file)return;e.target.value='';if(/\.xlsx?$/i.test(file.name)){try{let book=XLSX.read(await file.arrayBuffer(),{type:'array',sheetRows:300002,sheets:0}),sh=book.Sheets[book.SheetNames[0]];let range=XLSX.utils.decode_range(sh['!fullref']||sh['!ref']||'A1');if(range.e.c>=200||(range.e.c+1)*(range.e.r+1)>300000)throw Error(tr(106));return openPaste(XLSX.utils.sheet_to_csv(sh,{rawNumbers:true,FS:'\t'}))}catch(err){return alert(tr(107)+err.message)}}let t=await file.text();if(!/\.json$/i.test(file.name))return openPaste(t);try{let o=JSON.parse(t);if(!Array.isArray(o.cols)||o.cols.length>200||o.cols.some(c=>c.a.length*o.cols.length>300000)||!o.cols.length||!o.cols.every(c=>typeof c.name==='string'&&/^#[a-f0-9]{6}$/i.test(c.c)&&Array.isArray(c.a)&&c.a.every(x=>x===null||typeof x==='string'))||!Array.isArray(o.layers)||o.layers.length!==4||!o.options)throw Error();o.cols.forEach(c=>c.a=c.a.map(x=>x||''));restore(o)}catch{alert(tr(108))}};
-$('csv').onclick=()=>letters?csv([[...headers,'Letters','alpha','Test'],...stats.map((g,i)=>[...g.row,letters[i],val('level'),val('mode')])],'Statistics'):save('\uFEFF'+[headers,...stats.map(g=>g.row)].map(row=>row.map((x,i)=>'"'+(!i&&/^[=+@-]/.test(x)?"'":'')+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),'Statistics.csv','text/csv');
+$('csv').onclick=()=>{
+ const include=layers[3]&&val('center')!=='none',spread=val('spread')
+ const titles=[...headers,...(include?['Center type','Center','Interval','Lower','Upper']:[]),...(letters?['Letters','alpha','Test']:[])]
+ csv([titles,...stats.map((g,i)=>{
+  let row=[...g.row]
+  if(include){
+   const r=intervalFor(g),valid=g.n>1&&spread!=='none'
+   row.push(val('center'),r.center,spread==='ci'?'95% CI':spread.toUpperCase(),valid?r.lo:'',valid?r.hi:'')
+  }
+  if(letters)row.push(letters[i],val('level'),val('mode'))
+  return row
+ })],'Statistics')
+}
 const src=()=>new XMLSerializer().serializeToString($('graph').firstChild);
 $('svg').onclick=()=>save(src(),'Plot.svg','image/svg+xml');
 async function raster(pdf){let im=new Image(),url=URL.createObjectURL(new Blob([src()],{type:'image/svg+xml'}));try{im.src=url;await im.decode();let canvas=document.createElement('canvas'),k=Math.min(+val('scale'),16000/im.width,16000/im.height,Math.sqrt(24000000/(im.width*im.height)));canvas.width=im.width*k;canvas.height=im.height*k;canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);if(pdf){let w=im.width*.75,h=im.height*.75,doc=new jspdf.jsPDF({unit:'pt',orientation:w>h?'landscape':'portrait',format:[w,h]});doc.addImage(canvas.toDataURL('image/png'),'PNG',0,0,w,h,undefined,'FAST');return doc.save('Plot.pdf')}canvas.toBlob(b=>b?save(b,'Plot.png'):alert(tr(109)))}catch(err){alert(err.message)}finally{URL.revokeObjectURL(url)}};
