@@ -4,7 +4,7 @@
 main{display:grid;grid-template-columns:clamp(280px,24vw,390px) minmax(0,1fr) 255px;min-height:calc(100vh - 64px)}aside,section{background:white;min-width:0}aside{border-right:1px solid var(--b)}section{border-left:1px solid var(--b)}article{padding:18px;min-width:0}h2{font-size:14px;margin:0}aside>div:not(.sheet),section>div,details{padding:16px}aside .row{flex-wrap:wrap}aside .row+div.row{padding-top:0}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}th,td{font-weight:400;border-bottom:1px solid #e5eaef;padding:9px 12px}th{background:#f6f8fa;color:#5b6979;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}.sheet{overflow:auto;height:calc(100vh - 300px);min-height:300px;border-block:1px solid var(--b)}.sheet :is(td,th){padding:0;border-right:1px solid #e3e9ef}.sheet td:first-child,.sheet th:first-child{min-width:34px;text-align:center;background:#f6f8fa;color:#8391a0;font-size:11px;position:sticky;left:0}.sheet input{border:0;background:transparent;border-radius:0;text-align:right;width:100%;padding:8px;min-width:79px}.sheet th input{text-align:center;font-weight:bold;padding:12px 3px}.sheet .bad{background:#ffe4de}nav{gap:6px;flex-wrap:wrap;margin-bottom:14px}nav button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:9px 6px;font-weight:600}nav button[aria-pressed=true]{background:#e0f3f0;border-color:#64aea7;color:#05695f}nav button[aria-pressed=true]:after{content:"✓"} .card{background:white;border:1px solid var(--b);border-radius:10px;overflow:auto;margin-bottom:14px}#graph{padding:15px;display:grid;place-items:center;min-height:330px}#graph svg{width:100%;max-height:60vh}circle:hover{stroke:#152535;stroke-width:1.8}summary{font-weight:bold;font-size:14px}details{border-top:1px solid var(--b)}label,.setting{justify-content:space-between;margin-top:13px}label>input:not([type=checkbox]),label>select{width:60%}.setting input[type=text]{flex:1}.setting button{padding:4px 6px}p{line-height:1.7;margin:8px 0}.badge{background:#e9eff5;color:#516477;padding:4px 7px;border-radius:5px;font-size:11px}dialog{width:min(540px,94vw);border:none;border-radius:12px;color:inherit;padding:24px}dialog::backdrop{background:#13253365}textarea{width:100%;height:260px;resize:vertical;margin:12px 0;border:1px solid var(--b);padding:10px;white-space:pre;tab-size:10}#notice{color:#ac461e;line-height:1.6;margin:8px 0}.stats .row{padding:10px 14px}.stats td:first-child{font-weight:bold}#info{padding:0 5px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 @media(max-width:1050px){main{grid-template-columns:260px minmax(0,1fr)}section{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}section>div{grid-column:1/-1}article{padding:12px}}@media(max-width:720px){main,section{display:block}main{display:flex;flex-direction:column}article{order:-1}.sheet{height:300px}header{padding:8px;gap:5px;height:auto;flex-wrap:wrap}header small{display:none}strong{font-size:18px}header button{padding:6px}nav button{flex-basis:40%}#graph{padding:3px;min-height:230px}section{border-top:1px solid var(--b)}}
 #frame{position:relative;margin:auto;border:1px dashed #d1dcdf}#graph{padding:0;display:block;min-height:0}#graph svg{display:block;height:auto;max-height:none}#handle{position:absolute;bottom:-8px;right:-8px;background:var(--a);color:white;cursor:nwse-resize;touch-action:none;padding:1px 4px}#tests .row{flex-wrap:wrap}#pair,#answer:not(:empty),#note:not(:empty){padding:8px 14px}#pair select{max-width:43%}#note{margin:0}#answer{overflow:auto}#mode{max-width:100%}.size input{width:72px;padding:4px}.size{flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:#627286}header{height:auto;min-height:60px;flex-wrap:wrap}#frame.alpha{background:repeating-conic-gradient(#f1f3f5 0 25%,white 0 50%) 0/16px 16px}details label input[type=color]{width:34px;height:26px}#sheet input{min-width:64px}#sheet table{table-layout:fixed}#sheet th:first-child{width:32px}#sheet th:not(:first-child){width:72px}
-header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600}label>select,label>input{flex-shrink:1}#ann select{max-width:100%}#pair select{max-width:42%}section label{line-height:1.35}html[lang=en] section label>select{width:56%}html[lang=en] aside .row button{padding:7px} @media(max-width:990px){header small{display:none}}</style>
+header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600}label>select,label>input{flex-shrink:1}#ann select{max-width:100%}#pair select{max-width:42%}section label{line-height:1.35}html[lang=en] section label>select{width:56%}html[lang=en] aside .row button{padding:7px} @media(max-width:990px){header small{display:none}}#ann select{margin:3px 1px}#caption{margin-top:6px;line-height:1.55}#answer td:last-child{font-variant-numeric:tabular-nums;color:#006760}</style>
 <header><img width="40" height="40" alt="" style="border-radius:17%" src="data:image/png;base64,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"><strong>Plotloom</strong><small>　/　Graph editor</small><span class="grow"></span><button class="primary" id="analysis">Analyze</button><button id="save">Save project</button><button id="rawcsv">↓ Data CSV</button><button id="pdf">↓ PDF</button><button id="svg">↓ SVG</button><button class="primary" id="png">↓ PNG</button><button id="language" lang="ja">日本語</button></header>
 <main><aside>
 <div class="row"><h2>Data</h2><span id="sample" class="badge">Example</span><span class="grow"></span><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button></div>
@@ -20,7 +20,7 @@ header{flex-wrap:wrap;padding:10px 16px}#language{color:var(--a);font-weight:600
 <div class="card" style="padding:16px 20px 22px"><div class="row size">Width <input type=number min=260 max=4000 id=W value=640> × Height <input type=number min=200 max=4000 id=H value=446> px<span class=grow></span><button id=fit>Fit to width</button> Drag the lower-right corner</div><div id=stage style="overflow:auto;padding:10px"><div id=frame><div id=graph></div><button id=handle title="Resize plot">↘</button></div></div></div><div class="card stats" id="tests">
 <div class="row"><h2>Analyze</h2><select id="mode"><option value="">Select a test</option><option value="tukey">One-way ANOVA + Tukey–Kramer</option><option value="anova">One-way ANOVA</option><option value="welch">Welch’s t-test</option><option value="student">Student’s t-test (equal variances)</option><option value="paired">Paired t-test</option><option value="u">Mann–Whitney U</option><option value="kw">Kruskal–Wallis</option></select><span class="grow"></span><button id="result">↓ CSV</button></div>
 <div id="pair"><select id="first"></select> vs <select id="second"></select></div>
-<div id="ann" hidden style="padding:8px 14px">Show on plot <select id="mark"><option value="">None</option><option value="p">p-value</option><option value="star">Significance stars</option></select> <select id="comparison"></select></div><div id="answer"></div><p class="muted" id="note"></p></div>
+<div id="ann" hidden style="padding:8px 14px">Show on plot <select id="mark"><option value="">None</option><option selected value="p">p-value</option><option value="star">Significance stars</option></select> <select id="comparison"></select> <select id="digits" aria-label="Significant digits"></select><div class="muted" id="caption"></div></div><div id="answer"></div><p class="muted" id="note"></p></div>
 
 <div class="card stats"><div class="row"><h2 class="grow">Summary statistics</h2><button id="csv">↓ CSV</button></div><table id="summary"></table></div>
 </article>
@@ -99,7 +99,7 @@ $('sheet').onkeydown=e=>{if(!['Enter','ArrowDown','ArrowUp'].includes(e.key))ret
 function parse(t){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'');let sep=t.includes('\t')?'\t':t.includes(',')?',':t.includes(';')?';':',',a=[['']],q=false;for(let i=0;i<t.length;i++){let c=t[i],r=a.at(-1);if(c==='"'){if(q&&t[i+1]==='"'){r[r.length-1]+=c;i++}else q=!q}else if(!q&&c==='\n')a.push(['']);else if(!q&&c===sep)r.push('');else r[r.length-1]+=c}if(q)throw Error(tr(85));return a}
 function insert(t,j=0,i=0,replace=true){try{if(!t.trim())throw Error(tr(86));let a=parse(t),n=a.reduce((v,r)=>Math.max(v,r.length),0),h=replace?$('head').selectedIndex:0;
 if(n+j>200||(a.length+Math.max(0,i))*Math.max(n+j,replace?0:cols.length)>300000)throw Error(tr(87));
-if(replace){$('mode').value='';$('mark').value='';cols=[];rows=30;sample=false;$('min').value=$('max').value=$('step').value=''}
+if(replace){$('mode').value='';$('mark').value='p';$('comparison').value='auto';cols=[];rows=30;sample=false;$('min').value=$('max').value=$('step').value=''}
 if(i===0&&(h===1||h===0&&a[0].some(bad)&&a[0].every(x=>missing(x)||bad(x))))i=-1;
 for(let k=0;k<n;k++){let c=cols[j+k]??=col(j+k);a.forEach((r,p)=>{let x=(r[k]||'').trim();if(i+p<0)c.name=x;else {while(c.a.length<i+p)c.a.push('');c.a[i+p]=x}})}refresh();$('dlg').close()}catch(e){alert(e.message)}}
 $('sheet').onpaste=e=>{let t=e.clipboardData.getData('text/plain'),{i,j}=e.target.dataset;if(!/[\t\n,;]/.test(t))return;e.preventDefault();if(sample&&+j===0&&+i<=0){$('head').selectedIndex=i<0?1:0;insert(t)}else insert(t,+j,+i,false)};
@@ -124,22 +124,106 @@ function ranks(a){
  for(let i=0,j;i<a.length;i=j){j=i+1;while(j<a.length&&a[order[j]]===a[order[i]])j++;tie+=(j-i)**3-(j-i);for(let k=i;k<j;k++)r[order[k]]=(i+j+1)/2}
  return {r,tie}
 }
+// Keep log probabilities through the entire calculation, including CSV formatting.
+const lg=x=>jStat.gammaln(x), logComplement=x=>Math.log(-Math.expm1(Math.min(0,x)));
+function logBetaCDF(x,a,b){
+ if(x>=1)return 0;
+ if(x>(a+1)/(a+b+2)+1e-15)return logComplement(logBetaCDF(1-x,b,a));
+ const safe=v=>Math.abs(v)<1e-280?1e-280:v;
+ let c=1,d=1/safe(1-(a+b)*x/(a+1)),h=d;
+ for(let i=1;i<=5000;i++){
+  let m=a+2*i,delta;
+  for(let z of [i*(b-i)*x/((m-1)*m),-(a+i)*(a+b+i)*x/(m*(m+1))]){
+   d=1/safe(1+z*d);c=safe(1+z/c);delta=d*c;h*=delta
+  }
+  if(Math.abs(delta-1)<3e-15)break
+ }
+ return lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log1p(-x)+Math.log(h/a)
+}
+function logGammaProb(a,x,upper){
+ if(!x)return upper?0:-Infinity;
+ let base=a*Math.log(x)-x-lg(a);
+ if(x<a+1){
+  let t=1/a,s=t;
+  for(let i=1;i<20000;i++){t*=x/(a+i);s+=t;if(t<s*1e-15)break}
+  let lp=Math.min(0,base+Math.log(s));return upper?logComplement(lp):lp
+ }
+ let b=x+1-a,c=1e280,d=1/b,h=d;
+ for(let i=1;i<20000;i++){
+  let z=i*(a-i);b+=2;d=1/(b+z*d);c=b+z/c;h*=c*d;
+  if(Math.abs(c*d-1)<2e-15)break
+ }
+ let lq=Math.min(0,base+Math.log(h));return upper?lq:logComplement(lq)
+}
+// Density of the normal range via the midpoint and distance of its two endpoints.
+// Integrate against the lower chi-square probability, avoiding 1 - CDF.
+const rangeCache=new Map()
+function rangeDensity(x,k){
+ let key=k+':'+x;
+ if(rangeCache.has(key))return rangeCache.get(key)
+ let s=0;
+ for(let i=0;i<=120;i++){
+  let m=i/20,p=(jStat.erf((x/2+m)/Math.SQRT2)+jStat.erf((x/2-m)/Math.SQRT2))/2;
+  s+=(i===0||i===120?1:i%2?4:2)*Math.exp(-m*m)*Math.max(0,p)**(k-2)
+ }
+ let l=Math.log(k*(k-1)*s/(60*Math.PI))-x*x/4;
+ if(rangeCache.size>50000)rangeCache.clear();
+ rangeCache.set(key,l);return l
+}
+function logTukey(q,k,df){
+ if(!q)return 0;
+ const pair=logBetaCDF(df/(df+q*q/2),df/2,.5)
+ if(k===2)return pair;
+ // When the conditional range is very wide, the other means lie inside it
+ // with probability indistinguishable from one at display precision.
+ const peak=q/Math.sqrt(1+q*q/(2*df))
+ if(peak>19)return pair+Math.log(k*(k-1)/2);
+ let max=-Infinity,s=0
+ const nodes=[.09501250983763744,.2816035507792589,.4580167776572274,.6178762444026438,.755404408355003,.8656312023878318,.9445750230732326,.9894009349916499],
+ weights=[.1894506104550685,.1826034150449236,.16915651939500254,.14959598881657673,.12462897125553387,.09515851168249278,.06225352393864789,.027152459411754095]
+ let cuts=Array.from({length:33},(_,i)=>i),sigma=q/Math.sqrt(2*df)
+ if(sigma<.6)for(let z of [-12,-6,-3,0,3,6,12]){let u=q+sigma*z;if(u>0&&u<32)cuts.push(u)}
+ cuts.sort(asc)
+ for(let i=1;i<cuts.length;i++){
+  let h=(cuts[i]-cuts[i-1])/2;if(h<=0)continue
+  for(let j=0;j<8;j++)for(let sign of [-1,1]){
+   let x=cuts[i-1]+h*(1+sign*nodes[j])
+   let v=rangeDensity(x,k)+logGammaProb(df/2,df/2*(x/q)**2,false)+Math.log(h*weights[j])
+   if(!Number.isFinite(v))continue
+   if(v>max){s*=Math.exp(max-v);max=v}
+   s+=Math.exp(v-max)
+  }
+ }
+ return Math.min(0,max+Math.log(s))
+}
+function probText(r,digits=3,csv=false){
+ if(r.lp>=Math.log(.001))return String(+r.p.toPrecision(digits))
+ let exp=Math.floor(r.lp/Math.LN10),mant=+Math.exp(r.lp-exp*Math.LN10).toPrecision(digits)
+ if(mant>=10){mant=1;exp++}
+ if(csv)return mant+'e'+exp
+ return mant+' × 10'+String(exp).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')
+}
+function significance(r){
+ return r.p<.0001?'****':r.p<.001?'***':r.p<.01?'**':r.p<.05?'*':'ns'
+}
+
 function test(g,mode,i=0,j=1){
  let k=g.length,N=sum(g.map(x=>x.n)),df=N-k,all=g.flatMap(x=>x.a),out=[],a=g[i],b=g[j];
- function add(label,stat,v,d,p,pair=[]){
+ function add(label,stat,v,d,lp,pair=[]){
+ lp=Math.min(0,lp);let p=Math.exp(lp);if(!Number.isFinite(lp))throw Error(tr(88));
  if(!Number.isFinite(v)||!Number.isFinite(p))throw Error(tr(88))
- out.push({label,stat,v,d,p:Math.min(1,Math.max(0,p)),pair})}
+ out.push({label,stat,v,d,lp,p:Math.min(1,Math.max(0,p)),pair})}
  if(k<2)throw Error(tr(89))
  if(mode==='kw'){
  let {r,tie}=ranks(all),u=0,H=(12/(N*(N+1))*sum(g.map(x=>sum(r.slice(u,u+=x.n))**2/x.n))-3*(N+1))/(1-tie/(N**3-N));H=Math.max(0,H)
- add(tr(90),'H',H,k-1,jStat.lowRegGamma((k-1)/2,H/2)>0.99?1-jStat.chisquare.cdf(H,k-1):1-jStat.lowRegGamma((k-1)/2,H/2));return out}
+ add(tr(90),'H',H,k-1,logGammaProb((k-1)/2,H/2,true));return out}
  if(mode==='anova'||mode==='tukey'){
  if(g.some(x=>x.n<2))throw Error(tr(91))
  let M=mean(all),ms=sum(g.map(x=>ss(x.a)))/df,F=sum(g.map(x=>x.n*(x.m-M)**2))/(k-1)/ms;
- add(tr(90),'F',F,[k-1,df].join(', '),jStat.ibeta(df/(df+(k-1)*F),df/2,(k-1)/2));
+ add(tr(90),'F',F,[k-1,df].join(', '),logBetaCDF(df/(df+(k-1)*F),df/2,(k-1)/2));
  if(mode==='tukey'&&k>30)throw Error(tr(92));if(mode==='tukey')g.forEach((x,l)=>g.slice(l+1).forEach((y,h)=>{
  let q=Math.abs(x.m-y.m)/Math.sqrt(ms/2*(1/x.n+1/y.n));
- add(x.name+' / '+y.name,'q',q,df,k===2?jStat.ibeta(df/(df+q*q/2),df/2,.5):1-jStat.tukey.cdf(q,k,df),[l,l+1+h])}))
+ add(x.name+' / '+y.name,'q',q,df,logTukey(q,k,df),[l,l+1+h])}))
  return out}
  if(!a||!b||i===j)throw Error(tr(93))
  let n=a.n,m=b.n,L=n+m,label=a.name+' / '+b.name;
@@ -148,8 +232,8 @@ function test(g,mode,i=0,j=1){
  if(exact){
  let t=Math.min(U,n*m-U),small=Math.min(n,m),big=Math.max(n,m),D=Array.from({length:small+1},()=>Array(t+1).fill(0));D.forEach(x=>x[0]=1)
  for(let y=1;y<=big;y++)for(let x=1;x<=small;x++)for(let z=t;z>=y;z--)D[x][z]+=D[x-1][z-y]
- let C=1;for(let x=1;x<=small;x++)C*=(big+x)/x;p=2*sum(D[small])/C
- }else{let z=Math.max(0,Math.abs(U-n*m/2)-.5)/Math.sqrt(n*m/12*(L+1-tie/(L*(L-1))));p=tie===L**3-L?1:jStat.erfc(z/Math.SQRT2)}
+ let C=1;for(let x=1;x<=small;x++)C*=(big+x)/x;p=Math.log(2*sum(D[small])/C)
+ }else{let z=Math.max(0,Math.abs(U-n*m/2)-.5)/Math.sqrt(n*m/12*(L+1-tie/(L*(L-1))));p=tie===L**3-L?0:logGammaProb(.5,z*z/2,true)}
  add(label,exact?'U (exact)':tr(94),U,'–',p,[i,j]);return out}
  let d,t;
  if(mode==='paired'){
@@ -159,7 +243,7 @@ function test(g,mode,i=0,j=1){
  let v=a.se**2,w=b.se**2,welch=mode==='welch';
  d=welch?(v+w)**2/(v*v/(n-1)+w*w/(m-1)):L-2;
  t=(a.m-b.m)/Math.sqrt(welch?v+w:(ss(a.a)+ss(b.a))/d*(1/n+1/m))}
- add(label,'t',t,d,jStat.ibeta(d/(d+t*t),d/2,.5),[i,j]);return out
+ add(label,'t',t,d,logBetaCDF(d/(d+t*t),d/2,.5),[i,j]);return out
 }
 
 function draw(){
@@ -178,13 +262,42 @@ if(!(step>0&&isFinite(step)))return stop(tr(101));
 let L=val('min')?+val('min'):low===0&&high>0?0:Math.floor((low-span*.055)/step)*step,H=val('max')?+val('max'):high===0&&low<0?0:Math.ceil((high+span*.055)/step)*step;
 if(!(H>L)||!isFinite(H-L)||(H-L)/step>150)return stop(tr(102));
 if(L>low||H<high)warn.push(tr(103));
-let f=+val('font'),sw=+val('stroke'),W=dim('W',260,4000),annotation=val('mark')&&val('comparison')&&!$('ann').hidden?results[+val('comparison')]:null,T=(val('title')?Math.max(55,f*2.6):26)+(annotation?f+25:0),ht=dim('H',200,4000),ink=val('ink'),family=val('family').replace(/[^a-zA-Z0-9一-龯ぁ-ヿ ,.ー_-]/g,'')||'Arial',ctx=document.createElement('canvas').getContext('2d');ctx.font=f+'px '+family;$('frame').style.width=W*zoom+'px';
+let f=+val('font'),sw=+val('stroke'),W=dim('W',260,4000),T=val('title')?Math.max(55,f*2.6):26,ht=dim('H',200,4000),ink=val('ink'),family=val('family').replace(/[^a-zA-Z0-9一-龯ぁ-ヿ ,.ー_-]/g,'')||'Arial',ctx=document.createElement('canvas').getContext('2d');ctx.font=f+'px '+family;$('frame').style.width=W*zoom+'px';
 let len=x=>ctx.measureText(x).width,mx=Math.max(...stats.map(g=>len(g.name))),ticks=Array.from({length:Math.floor((H-L)/step+1e-8)+1},(_,i)=>{let z=L+i*step;return Math.abs(z)<step*1e-9?0:+z.toPrecision(13)}),left=Math.max(...ticks.map(x=>len(String(x))))+34+(val('ylabel')?f*1.7:0),right=W-30,dx=(right-left)/N,angle=$('angle').selectedIndex?+val('angle'):mx>dx-10?(mx>dx*1.35?90:45):0,B=ht-24-f-(on('ns')?f*1.5:0)-(val('xlabel')?f*2:0)-(angle?Math.sin(angle*Math.PI/180)*mx:0);
 if(B<T+55||dx<8)return stop(tr(104))
+const marks=[],lanes=[]
+if(val('mark')&&results.length){
+ const sel=val('comparison'),pairs=results.filter(r=>r.pair.length)
+ let rows=sel==='auto'?pairs.sort((a,b)=>a.lp-b.lp).slice(0,10):sel==='pairs'?pairs:sel==='sig'?pairs.filter(r=>r.p<.05):sel==='all'?[...results]:[results[+sel]]
+ if(!rows.length)$('caption').textContent+=japanese?' 有意なペアはありません。':' No significant pairs.'
+ const span=r=>r.pair.length?Math.abs(r.pair[1]-r.pair[0]):N+1
+ rows.sort((a,b)=>span(a)-span(b))
+ const fs=Math.max(10,Math.round(f*.88)),pitch=fs+17
+ ctx.font=(on('bold')?'bold ':'')+fs+'px '+family
+ for(const r of rows){
+  const overall=!r.pair.length,[i,j]=overall?[0,N-1]:[...r.pair].sort(asc)
+  const x=left+(i+.5)*dx,z=left+(j+.5)*dx
+  const prefix=overall?(r.stat==='F'?'ANOVA  ':'Kruskal–Wallis  '):''
+  let txt=prefix+(val('mark')==='star'?significance(r):(r.stat==='q'?'adj. p = ':'p = ')+probText(r,+val('digits')))
+  const half=Math.min(W/2-8,len(txt)/2+5),mid=Math.max(half+6,Math.min(W-half-6,(x+z)/2))
+  const a=Math.min(mid-half,x-5),b=Math.max(mid+half,z+5)
+  let lane=lanes.findIndex(l=>l.every(([lo,hi])=>a>hi||b<lo))
+  if(lane<0)lane=lanes.push([])-1
+  lanes[lane].push([a,b]);marks.push({x,z,mid,txt,overall,fs:Math.min(fs,fs*(W-20)/Math.max(1,len(txt))),offset:lane*pitch+17})
+ }
+ T+=lanes.length*pitch
+ const extra=Math.max(0,T+Math.min(160,ht*.42)-B)
+ if(extra&&marks.length){ht+=Math.ceil(extra);B+=Math.ceil(extra);warn.push((japanese?'注釈に合わせて高さを拡張しました。':'Height expanded for annotations. ')+ht+' px')}
+ if(ht>12000)return stop(japanese?'比較数を減らしてください。':'Select fewer comparisons.')
+}
 let Y=z=>B-(z-L)/(H-L)*(B-T),s='',line=(x,y,X,V,c=ink,t=sw)=>s+='<path d="M'+x+' '+y+'L'+X+' '+V+'" stroke="'+c+'" stroke-width="'+t+'"/>',label=(x,y,z,a='middle',rot=0,size=f,bold=on('bold')?700:400)=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="'+size+'" font-weight="'+bold+'" text-anchor="'+a+'">'+esc(z)+'</text>',rect=(x,y,w,h,c,opacity,stroke)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',point=(x,y,r,c,z,n)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" fill-opacity="'+val('alpha')/100+'" stroke="white" stroke-width="'+r*.16+'"><title>'+esc(n)+' · '+z+'</title></circle>';
 if(!on('transparent'))rect(0,0,W,ht,'white',1,'none');
 if(val('title'))label((left+right)/2,35,val('title'),'middle',0,f*1.35,600);
-if(annotation){let {pair:[i,j],p}=annotation,x=left+(i+.5)*dx,z=left+(j+.5)*dx,y=T-19;line(x,y,z,y);line(x,y,x,y+7);line(z,y,z,y+7);label((x+z)/2,y-6,val('mark')==='p'?(annotation.stat==='q'?'adj. ':'')+'p '+(p<1e-12?'< 1e−12':'= '+(+p.toPrecision(3))):p<.0001?'****':p<.001?'***':p<.01?'**':p<.05?'*':'ns')}
+for(let {x,z,mid,txt,overall,fs,offset} of marks){
+ let y=T-offset
+ if(!overall){line(x,y,z,y);line(x,y,x,y+6);line(z,y,z,y+6)}
+ label(mid,y-5,txt,'middle',0,fs)
+}
 if(val('ylabel'))label(f*1.45,(T+B)/2,val('ylabel'),'middle',-90,f*1.1);
 if(val('xlabel'))label((left+right)/2,ht-9,val('xlabel'),'middle',0,f*1.1);
 for(let z of ticks){let y=Y(z);if(on('grid'))line(left,y,right,y,'#e2e6ea',1);line(left-6,y,left,y);label(left-12,y+f*.34,z,'end')}
@@ -223,7 +336,7 @@ function csv(rows,name){
  save('\uFEFF'+rows.map(r=>Array.from(r,x=>'"'+(typeof x==='string'&&/^\s*[=+@-]/.test(x)&&!Number.isFinite(+x)?"'":'')+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),name+'.csv','text/csv')
 }
 $('rawcsv').onclick=()=>csv([cols.map(c=>c.name),...Array.from({length:Math.max(...cols.map(c=>c.a.length))},(_,i)=>cols.map(c=>c.a[i]))],'Data')
-const ptext=p=>p<1e-12?'< 1e-12':String(+p.toPrecision(7))
+let lastTestKey='',lastResults=[]
 function analyze(invalid){
  let mode=val('mode'),two=['welch','student','u','paired'].includes(mode),g=cols.map(describe).filter(x=>x.n)
  $('pair').hidden=!two
@@ -237,17 +350,30 @@ function analyze(invalid){
  if(!mode)return
  try{
  if(invalid)throw Error(tr(117))
- results=test(g,mode,selected('first'),selected('second'))
- $('answer').innerHTML='<table><tr><th>'+tr(118)+'</th><th>'+tr(119)+'</th><th>'+tr(120)+'</th><th>'+tr(27)+'</th></tr>'+results.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+r.stat+' = '+fmt(r.v)+'</td><td>'+(typeof r.d==='string'?r.d:fmt(r.d))+'</td><td>'+esc(ptext(r.p))+'</td></tr>').join('')+'</table>'
+ let key=JSON.stringify([mode,japanese,selected('first'),selected('second'),g.map(x=>[x.name,x.raw])])
+ if(key!==lastTestKey){lastResults=test(g,mode,selected('first'),selected('second'));lastTestKey=key}
+ results=lastResults
+ $('answer').innerHTML='<table><tr><th>'+tr(118)+'</th><th>'+tr(119)+'</th><th>'+tr(120)+'</th><th>'+tr(27)+'</th></tr>'+results.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+r.stat+' = '+fmt(r.v)+'</td><td>'+(typeof r.d==='string'?r.d:fmt(r.d))+'</td><td>'+esc(probText(r,7))+'</td></tr>').join('')+'</table>'
  $('result').disabled=false
- let choice=val('comparison')
- $('comparison').innerHTML=results.map((r,i)=>r.pair.length?'<option value="'+i+'">'+esc(r.label)+'</option>':'').join('')
- if(choice&&results[+choice]?.pair.length)$('comparison').value=choice
- $('ann').hidden=!$('comparison').options.length
- }catch(e){$('answer').textContent=e.message}
+ let choice=val('comparison'),multi=mode==='tukey',ja=japanese
+ let opts=multi?[['auto',ja?'自動（最大10ペア）':'Auto (up to 10 pairs)'],['pairs',ja?'全ペア':'All pairs'],['sig',ja?'有意なペアのみ':'Significant pairs'],['all',ja?'全体検定と全ペア':'Overall test + all pairs']]:[]
+ results.forEach((r,i)=>opts.push([String(i),r.pair.length?r.label:mode==='kw'?'Kruskal–Wallis':'ANOVA']))
+ $('comparison').innerHTML=opts.map(([v,t])=>'<option value="'+v+'">'+esc(t)+'</option>').join('')
+ if(opts.some(([v])=>v===choice))$('comparison').value=choice
+ $('comparison').hidden=!multi||!val('mark')
+ let digits=val('digits')||'3'
+ $('digits').innerHTML=[2,3,4,5,6,7].map(n=>'<option value="'+n+'">'+(ja?'有効数字 '+n+' 桁':n+' significant digits')+'</option>').join('')
+ $('digits').value=digits;$('digits').hidden=val('mark')!=='p'
+ $('ann').hidden=false
+ $('caption').textContent=val('mark')==='star'?'ns ≥ 0.05   ·   * < 0.05   ·   ** < 0.01   ·   *** < 0.001   ·   **** < 0.0001':''
+ if(multi&&val('mark')&&val('comparison')==='auto'&&results.length>11)$('caption').textContent+=ja?' 調整済み p 値の小さい順に10ペアを表示中。':' Showing the 10 smallest adjusted p-values.'
+  }catch(e){$('answer').textContent=e.message}
 }
-for(let id of ['mode','first','second','mark','comparison'])$(id).onchange=draw
-$('result').onclick=()=>csv([['Test','Groups','Statistic','Value','df','p','Adjusted'],...results.map(r=>[val('mode'),r.label,r.stat,r.v,r.d,r.p===0?'<1e-12':r.p,r.stat==='q'])],'Tests')
+for(let id of ['mode','first','second','mark','comparison','digits'])$(id).onchange=()=>{
+ if(id==='mode'){$('comparison').innerHTML='';if(!val('mark'))$('mark').value='p'}
+ draw()
+}
+$('result').onclick=()=>csv([['Test','Groups','Statistic','Value','df','p','Adjusted'],...results.map(r=>[val('mode'),r.label,r.stat,r.v,r.d,probText(r,14,true),r.stat==='q'])],'Tests')
 $('analysis').onclick=()=>{$('tests').scrollIntoView({block:'center'});$('mode').focus()}
 const dim=(id,min,max)=>Math.min(max,Math.max(min,+val(id)||min))
 $('handle').onpointerdown=e=>{
