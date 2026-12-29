@@ -366,7 +366,7 @@ if(letters){
  if(extra&&marks.length){ht+=Math.ceil(extra);B+=Math.ceil(extra);warn.push((hor?(japanese?'注釈に合わせて幅を拡張しました。':'Width expanded for annotations. '):(japanese?'注釈に合わせて高さを拡張しました。':'Height expanded for annotations. '))+ht+' px')}
  if(ht>12000)return stop(japanese?'比較数を減らしてください。':'Select fewer comparisons.')
 }
-let Y=z=>B-(z-L)/(H-L)*(B-T),s='',line=(x,y,X,V,c=ink,t=sw)=>s+='<path d="M'+x+' '+y+'L'+X+' '+V+'" stroke="'+c+'" stroke-width="'+t+'"/>',label=(x,y,z,a='middle',rot=0,size=f,bold=on('bold')?700:400)=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="'+size+'" font-weight="'+bold+'" text-anchor="'+a+'">'+esc(z)+'</text>',rect=(x,y,w,h,c,opacity,stroke)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',point=(x,y,r,c,z,n)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" fill-opacity="'+val('alpha')/100+'" stroke="white" stroke-width="'+r*.16+'"><title>'+esc(n)+' · '+z+'</title></circle>';
+let Y=z=>B-(z-L)/(H-L)*(B-T),s='',line=(x,y,X,V,c=ink,t=sw)=>s+='<path d="M'+x+' '+y+'L'+X+' '+V+'" stroke="'+c+'" stroke-width="'+t+'"/>',label=(x,y,z,a='middle',rot=0,size=f,bold=on('bold')?700:400)=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="'+size+'" font-weight="'+bold+'" text-anchor="'+a+'">'+esc(z)+'</text>',rect=(x,y,w,h,c,opacity,stroke)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',point=(x,y,r,c,z,n)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" fill-opacity="'+val('alpha')/100+'" stroke="none"><title>'+esc(n)+' · '+z+'</title></circle>';
 if(hor){$('frame').style.width=ht*zoom+'px';s+='<g transform="translate('+ht+' 0) rotate(90)">'}
 if(!on('transparent'))rect(0,0,W,ht,'white',1,'none');
 if(val('title'))label(hor?35:(left+right)/2,hor?ht/2:35,val('title'),'middle',hor?-90:0,f*1.35,600);
@@ -407,18 +407,16 @@ if(showCI){
  const {center,lo:l,hi:h}=stats[i].interval
  const half=Math.min(w*.55,21),cap=half*.55,xx=x+(box||bar?w*.51:0)
  s+='<g class="swarm-interval"><title>'+esc($('center').selectedOptions[0].textContent+' '+fmt(center)+(n>1&&val('spread')!=='none'?' · '+$('spread').selectedOptions[0].textContent+' ['+fmt(l)+', '+fmt(h)+']':''))+'</title>'
- for(const [color,extra] of [['white',2.3],[ink,0]]){
-  if(n>1&&val('spread')!=='none'){
-   line(xx,Y(l),xx,Y(h),color,sw+extra)
-   for(const z of [l,h])line(xx-cap,Y(z),xx+cap,Y(z),color,sw+extra)
-  }
-  line(xx-half,Y(center),xx+half,Y(center),color,sw*1.8+extra)
+ if(n>1&&val('spread')!=='none'){
+  line(xx,Y(l),xx,Y(h),ink,sw)
+  for(const z of [l,h])line(xx-cap,Y(z),xx+cap,Y(z),ink,sw)
  }
+ line(xx-half,Y(center),xx+half,Y(center),ink,sw*1.8)
  s+='</g>'
 }
 if(showMean){
  const r=Math.min(dx*.24,Math.max(4,f*.35)),y=Y(avg)
- s+='<path class="box-mean" d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z" fill="'+ink+'" stroke="white" stroke-width="1.2"><title>'+esc((japanese?'平均値 ':'Mean ')+fmt(avg))+'</title></path>'
+ s+='<path class="box-mean" d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z" fill="'+ink+'" stroke="none"><title>'+esc((japanese?'平均値 ':'Mean ')+fmt(avg))+'</title></path>'
 }
 s+='</g>'});
 line(hor?right:left,T,hor?right:left,B);line(left,B,right,B);
